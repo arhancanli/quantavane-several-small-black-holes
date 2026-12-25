@@ -1,0 +1,251 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm,top=2cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[hyphens]{url}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\Hess}{\operatorname{Hess}}\newcommand{\Ric}{\operatorname{Ric}}\newcommand{\Lap}{\Delta}
+\newcommand{\dv}{\operatorname{div}}\newcommand{\eps}{\varepsilon}\newcommand{\gb}{\mathbf g}\newcommand{\DR}{R'}
+\providecommand{\<}{}\renewcommand{\<}{\langle}\providecommand{\>}{}\renewcommand{\>}{\rangle}
+\emergencystretch=1.5em
+\title{\vspace{-1.6cm}How much several small static black holes\\ shrink the cosmological horizon}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{\vspace{-2mm}Preprint, version 1.0, 25 December 2026\vspace{-4mm}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A static region with cosmological constant $\Lambda>0$ contains several small black holes and perhaps matter, and is bounded by a cosmological horizon of area $A_c$. How much smaller than $12\pi/\Lambda$, the value of empty de Sitter space, is $A_c$? In the linear theory a mass that sits away from the centre has less Killing energy, but something has to hold it there. We show that the supporting matter makes up for most of the difference, and for all of it on a line through the centre, if it obeys the null energy condition and its energy density on the cosmological horizon is not negative: for masses $m_i$ at any places the relative loss is at least $0.94$ times $2\sqrt{\Lambda/3}\sum m_i$, and on a line at least $2\sqrt{\Lambda/3}\sum m_i$. We prove corresponding bounds for sequences of exact states whose black holes shrink to points, under explicit hypotheses on the convergence; the proof uses the integral identity of Li and Xia and the contribution of one small black hole to it. For the static vacuum states that McCormick constructed near de Sitter space the loss is $2\sqrt{\Lambda/3}\sum m_i$ to leading order. The inequality $A_b+A_c+\sqrt{A_bA_c}\le12\pi/\Lambda$, where $A_b$ is the total area of the black holes, holds for the vacuum states of McCormick, and for those of LeFloch and Rozoy with two black holes in de Sitter space, for every fixed mass ratio, equal or not, if the black holes that are put in are small enough. How small is not said. For large black holes of unequal area the inequality remains open.
+\end{abstract}
+
+\section{The question and the results}\label{intro}
+Units are $G=c=1$. Consider a static region between $N$ black hole horizons of areas $A_1,\dots,A_N$ and a cosmological horizon $\Sigma_c$ of area $A_c$, with cosmological constant $\Lambda>0$. Let $A_b=A_1+\dots+A_N$. Without black holes and matter the region is the static patch of de Sitter space, and $A_c=12\pi/\Lambda$. With one black hole the Schwarzschild--de Sitter solutions satisfy
+\begin{equation}\tag{T}\label{T} A_b+A_c+\sqrt{A_bA_c}\ \le\ \frac{12\pi}\Lambda \end{equation}
+with equality. For small black holes $A_i\approx16\pi m_i^2$, so $A_b$ is of second order in the masses and $\sqrt{A_bA_c}$ of first order: \eqref{T} is a statement about the area that the cosmological horizon loses. It asks for a relative loss of at least $2\sqrt{\Lambda/3}\,(\sum m_i^2)^{1/2}$.
+
+From here on $\Lambda=3$; the general case follows by scaling. The static patch is the half sphere
+\[ S=\{(x,V)\in\mathbb R^3\times\mathbb R:\ |x|^2+V^2=1,\ V\ge0\},\qquad ds^2=-V^2dt^2+g_0 ,\]
+with the round metric $g_0$. The horizon is $\Sigma_c=\{V=0\}$, with area $4\pi$ and surface gravity $1$. We also write $V_0$ for this function $V$.
+
+\subsection*{Point masses and matter in the linear theory}
+Let $x_1,\dots,x_N\in S$ be points with $V_i=V(x_i)>0$ (we write $x_i$ also for the first three coordinates), and let $m_i>0$. A \emph{static matter distribution with these point masses} consists of a function $\rho$ and a symmetric tensor $p$ on $S$, smooth except at the points $x_i$, integrable there, such that $\rho V^2dt^2+p$ extends smoothly across the horizon, and
+\begin{equation}\label{cons}\int_SV\<p,\nabla X\>=\int_S\rho\,dV(X)+\sum_im_i\,dV(X)(x_i)\end{equation}
+for all Lipschitz vector fields $X$ that vanish near $\Sigma_c$. This is the conservation law for the density $\rho$ and the stresses $p$ together with the masses, which are at rest. The energy with respect to $\partial_t$ is
+\[ E=\int_S\rho\,V+\sum_im_iV_i .\]
+To first order in all sources the first law of Gibbons and Hawking \cite{GH} gives $A_c=4\pi(1-2E)$, see \eqref{firstlaw} below. So at first order \eqref{T} says $E\ge(\sum m_i^2)^{1/2}$.
+
+\begin{theorem}\label{lin} Suppose that $\rho+p(e,e)\ge0$ for all unit vectors $e$ (the null energy condition) and $\rho\ge0$ on $\Sigma_c$.
+\begin{enumerate}\itemsep0pt
+\item[(a)] For every unit vector $n\in\mathbb R^3$ and every $c\in[-1,1]$, with $z_i=n\cdot x_i$,
+\begin{equation}\label{dir} E\ \ge\ \sum_i\frac{m_i}{V_i}\Bigl(V_i^2+z_i^2+c\,z_i\sqrt{V_i^2+z_i^2}\Bigr).\end{equation}
+\item[(b)] If all $x_i$ lie on one line through the centre, with coordinate $z_i$ along the line, then $E\ge\sum m_i/V_i+\bigl|\sum m_iz_i/V_i\bigr|\ge\sum m_i$. The first bound is attained by strings.
+\item[(c)] For all positions $E\ge\sum_im_i\frac{1+2V_i^2}{3V_i}\ge\frac{2\sqrt2}3\sum_im_i$. The number $\frac{2\sqrt2}3=0.942\dots$ is the best possible one for all $N$ together.
+\item[(d)] If $m_1$ is the largest mass, then $E\ge m_1+\frac{\sqrt3}2\sum_{i\ge2}m_i\ge\bigl(\sum m_i^2\bigr)^{1/2}+\frac{\sqrt3-1}2\sum_{i\ge2}m_i$.
+\end{enumerate}\end{theorem}
+So \eqref{T} holds at first order for every number of black holes, every position and all matter of this kind, and strictly if $N\ge2$. This is a statement at fixed positions, fixed mass ratios and a fixed profile of the matter: the linear theory says nothing if, for example, $m_2$ is of the order of $m_1^2$.
+
+\subsection*{Exact states}
+A \emph{static state} is a compact connected orientable region $(M,g)$ with a function $V$ as in \cite[Section~1.3]{CaB}: $V>0$ inside, the boundary consists of nondegenerate horizons with surface gravities $\kappa_i$, and everything is smooth up to the boundary. Consider a sequence of static states $(M_k,g_k,V_k)$ with $\kappa_c=1$, with the null energy condition, and with nonnegative energy density on $\Sigma_c$. Let $M_k$ be $S$ without $N$ disjoint open sets $D_i^k$, which are bounded by spheres $\Sigma_i^k$, the black hole horizons. We suppose that there are points $q_i^k\to x_i$ with $V_i=V_0(x_i)>0$ and numbers $m_i^k\to0$ such that $D_i^k$ lies in the ball of radius $C_0m_i^k$ round $q_i^k$ and $|q_i^k-q_j^k|/(m_i^k+m_j^k)\to\infty$ for $i\ne j$. The limits $x_i$ may coincide. The index $k$ is often left out. Distances and norms are those of $g_0$.
+\begin{enumerate}\itemsep1pt
+\item[(H1)] \emph{Away from the black holes.} Let $\tau$ have period $2\pi$, which fits to $\kappa_c=1$. The metric $\gb_k=V_k^2d\tau^2+g_k$ is of class $C^{2,\alpha}$ across the surface over $\Sigma_c$ where the circles collapse, and it converges to $\gb_0=V_0^2d\tau^2+g_0$ in $C^{2,\alpha}$ on compact sets that do not meet the circles over the $x_i$.
+\item[(H2)] \emph{Between the scales.} Let $\delta_i(s)$ be the supremum of $|g_k-g_0|+|V_k-V_0|$ over the points at distance between $s$ and $2s$ from $q_i$ to which no other $q_j$ is nearer. There is $r_0>0$ such that $\sum_i\sum_{l\ge0,\ 2^lRm_i\le r_0}\delta_i(2^lRm_i)$ tends to $0$ if first $k\to\infty$ and then $R\to\infty$.
+\item[(H3)] \emph{Near a black hole.} Let $x$ be normal coordinates of $g_0$ at $q_i$ and $\xi=x/m_i$. In the coordinates $\xi$ the data $(m_i^{-2}g_k,\,V_k/V_i)$ converge in $C^2$ on compact sets, up to the horizon, to the exterior Schwarzschild metric of mass $1$ with lapse $\sqrt{1-2/r}$, written in some coordinates.
+\end{enumerate}
+By (H3), $A_i=16\pi m_i^2(1+o(1))$.
+
+\begin{theorem}\label{exact} For such a sequence, as $k\to\infty$,
+\begin{equation}\label{mean} A_c\ \le\ 4\pi-8\pi\sum_im_i\,\frac{1+2V_i^2}{3V_i}+o\Bigl(\sum_im_i\Bigr).\end{equation}
+Let $\Phi:\Sigma_c\to S^2$ be a conformal diffeomorphism with $\int_{\Sigma_c}\Phi=0$, write the metric of $\Sigma_c$ as $e^{2\omega}$ times the round metric in this map, and suppose in addition that the integral of $\omega^2$ over the round sphere is $o(\sum m_i)$. Then for every unit vector $e\in\mathbb R^3$
+\begin{equation}\label{direction} A_c\ \le\ 4\pi-8\pi\sum_im_i\Bigl(V_i+\frac{(e\cdot x_i)^2}{V_i}\Bigr)+o\Bigl(\sum_im_i\Bigr).\end{equation}\end{theorem}
+
+\begin{corollary}\label{cor} Let $N\ge2$ and let the quotients $m_i^k/m_j^k$ converge to positive numbers. Then \eqref{T} holds strictly for all large $k$ in each of the following cases: (i) the additional hypothesis for \eqref{direction} holds; (ii) all $V_i=1$, that is, all black holes shrink to the centre; (iii) $N=2$ and $m_2/m_1$ has a limit in $(8-\sqrt{63},1]$, where $8-\sqrt{63}=0.0627\dots$\end{corollary}
+No symmetry is assumed. The rate of convergence is not compared with the masses, except for $\omega$ in \eqref{direction}; (H2) asks that the deviations can be summed over the scales between $m_i$ and $1$. (H1) implies that the matter tends to zero away from the points $x_i$. Strings and thin shells are not covered.
+
+\subsection*{The known vacuum states with several black holes}
+McCormick \cite[Theorem~5.1]{Mc} constructed static vacuum states for every $N\ge1$, all $\mu_1,\dots,\mu_N>0$ and all sufficiently small $m>0$. They are close to a background: either (A) de Sitter space, or (B) a Schwarzschild--de Sitter solution of mass $M\in(0,3^{-3/2})$, with $V_0^2=1-\frac{2M}r-r^2$ and horizons at $r_1<r_c$. The $N$ small black holes sit near a point $p_*$ of the axis where the lapse $V_0$ of the background is maximal, and the black hole $a$ has mass $\mu_am(1+o(1))$. Earlier LeFloch and Rozoy \cite[Theorem~6.2]{LRa} constructed static vacuum states with two small black holes of masses $m_+,m_-$ in de Sitter space, for mass fractions $m_+/(m_++m_-)$ in $[\theta_0,1-\theta_0]$ and all sufficiently small $m_++m_-$, for every $\theta_0>0$.
+
+\begin{theorem}\label{vac} Let $\Lambda=3$, let $|\mu|=(\sum\mu_a^2)^{1/2}$, and let $A_b$ be the total area of all horizons except $\Sigma_c$.
+\begin{enumerate}\itemsep0pt
+\item[(a)] For McCormick's states near de Sitter space, for fixed $\mu_1,\dots,\mu_N$ and $m\to0$,
+\[ A_c=4\pi-8\pi m\sum\mu_a+o(m),\qquad \frac{A_b+A_c+\sqrt{A_bA_c}}{4\pi}=1-2m\Bigl(\sum\mu_a-|\mu|\Bigr)+o(m).\]
+\item[(b)] For McCormick's states near a Schwarzschild--de Sitter solution, for fixed $M,\mu_1,\dots,\mu_N$ and $m\to0$,
+\[ \frac{A_b+A_c+\sqrt{A_bA_c}}{4\pi}=1-\frac{2m\,V_0(p_*)}{r_c-r_1}\sum\mu_a+o(m).\]
+\item[(c)] For the states of LeFloch and Rozoy $A_c\le4\pi-8\pi(m_++m_-)(1+o(1))$ for $m_++m_-\to0$, uniformly for mass fractions in $[\theta_0,1-\theta_0]$.
+\end{enumerate}
+So \eqref{T} holds strictly for these states, if in (a) $N\ge2$ and $m$ is small, depending on $\mu_1,\dots,\mu_N$; in (b) $N\ge1$ and $m$ is small, depending on $M$ and $\mu_1,\dots,\mu_N$; in (c) $m_++m_-$ is small, depending on $\theta_0$.\end{theorem}
+\emph{The order of the limits matters.} First the mass ratios are fixed, then the masses go to zero. We do not say how small they have to be, and we have no common bound for all mass ratios. All three constructions are preprints. For (a) and (b) we use estimates from the proof of \cite[Theorem~5.1]{Mc}, not only its statement.
+
+\begin{proposition}\label{near} Let $(M_0,g_0,V_0)$ be a Schwarzschild--de Sitter region, $\Lambda=3$, $V_0^2=1-\frac{2M}r-r^2$, with horizons at $r_1<r_c$ and areas $A_1,A_c$, and let $g_s$ be a family of Riemannian metrics on $M_0$, smooth in $s$ and up to the boundary. At $s=0$
+\begin{equation}\label{sds}\frac d{ds}\bigl(A_1+A_c+\sqrt{A_1A_c}\bigr)=-\frac1{2(r_c-r_1)}\int_{M_0}V_0\,\frac{dR(g_s)}{ds} .\end{equation}
+In particular the derivative is not positive if $R(g_s)\ge6$ for $s\ge0$, that is, if the energy density of time symmetric data is nonnegative.\end{proposition}
+That \eqref{T} holds to first order around every Schwarzschild--de Sitter solution for metrics with $R\ge6$ is due to \emph{Mittermeier} \cite[Proposition~9.2]{Mi}. We give the short proof because we need \eqref{dphi} below. For static states this is the first law at work, and it was used in this way in \cite{CaS}. A further black hole of mass $m$ adds an area of order $m^2$ to $A_b$ but costs $8\pi mV_0/(r_c-r_1)$ in \eqref{sds}. This is why one additional black hole is enough in Theorem~\ref{vac}(b).
+
+\subsection*{What the statements say in simple cases}
+\begin{itemize}\itemsep1pt
+\item \emph{One black hole in the centre.} Then $E=m$ without matter, and there is equality in Theorem~\ref{lin}. This is the Schwarzschild--de Sitter solution at first order, $A_c=4\pi(1-2m)$.
+\item \emph{One black hole on a string.} At distance $\theta$ from the centre the bound is $E\ge m\,\frac{1+\sin\theta}{\cos\theta}$, attained by a string through the centre to the horizon. For $N=1$ this is \cite[Proposition~6]{CaB}. There is an exact solution to compare with, the C-metric with $\Lambda=3$ and one conical singularity: with the acceleration parameter $\tan\theta$ one finds $A_c=4\pi\bigl(1-2m(\tan\theta+1/\cos\theta)\bigr)+O(m^2)$ in agreement.
+\item \emph{Two black holes on opposite sides, joined by a string.} If the string balances both, then $E=m_1/V_1+m_2/V_2$: the string costs more than the masses gain by their place.
+\item \emph{A shell.} Many equal small masses spread evenly over a sphere where $V^2=\frac12$, held by a ball with $p=-\rho$ inside: here $E$ is smaller than $\sum m_i$, and equal to $\frac{2\sqrt2}3\sum m_i$ in the limit. So ``at least the sum of the masses'' is true on a line, but not in general.
+\item \emph{Close to the horizon.} For $V_i\to0$ the bounds grow like $1/V_i$: to hold a black hole near the cosmological horizon is expensive, although its own energy $m_iV_i$ is small there.
+\item \emph{Two small black holes in vacuum.} The loss is $8\pi(m_1+m_2)$. The inequality \eqref{T} asks for $8\pi\sqrt{m_1^2+m_2^2}$, and the theorem for two black holes on an axis in \cite{CaA}, which holds for black holes of every size, gives $8\pi(m_1+m_2)/\sqrt2$ when they are small.
+\end{itemize}
+
+\subsection*{What was known, and what is added}
+\paragraph{Known.} That energy in the static patch lowers the area of the cosmological horizon is the first law of \emph{Gibbons and Hawking} \cite{GH}; see \emph{Urano, Tomimatsu and Saida} \cite{UTS} for two horizons and \emph{Banihashemi, Jacobson, Svesko and Visser} \cite{BJSV} for the sign. The inequality \eqref{T} for one black hole is due to \emph{Maeda, Koike, Narita and Ishibashi} \cite{MKNI}, for event horizons under a hypothesis on null hypersurfaces, to \emph{Gibbons} \cite{Gi} for time symmetric slices with an inverse mean curvature flow, and to \emph{Mittermeier} \cite{Mi} for one slice in spherical symmetry, with an exact identity; for static states with the dominant energy condition see \cite{CaM}. For $\Lambda=0$ the corresponding inequality for the total area of several black holes is \emph{Bray}'s \cite{Br}. Under the null energy condition, with nonnegative density on the horizons, $A_b+A_c<12\pi/\Lambda$ holds for every number of black holes if one horizon is larger than $4\pi/\Lambda$ \cite[Theorem~A]{CaB}. For two black holes on an axis, with the dominant energy condition, \eqref{T} is proved for equal areas of every size, and up to the factor $1.1028$ for unequal areas \cite{CaA}. Numerical vacuum states with two equal black holes are due to \emph{Dias, Gibbons, Santos and Way} \cite{DGSW}. States with several small black holes were constructed by \emph{LeFloch and Rozoy} \cite{LRa,LR} and by \emph{McCormick} \cite{Mc}. In vacuum with an axis and only one black hole there are only the Schwarzschild--de Sitter and Nariai solutions, by \emph{Tian} \cite{Ti}. \emph{Fischetti} \cite{Fi} has identities for sums of $\kappa_i^p(4\pi-A_i)$ over all horizons of a static vacuum state, in a text that is marked as not checked by its author; for small black holes they give upper bounds for $A_c$ that are larger than $4\pi$, so no loss. \emph{Brendle, Marques and Neves} \cite{BMN} have metrics on the half sphere with scalar curvature at least $6$, somewhere larger, and with the boundary geometry of the round metric. So for data that are not static the loss at first order can be made up by terms of higher order. For time symmetric data that are not static \eqref{T} is false already with one black hole \cite{CaC}, also arbitrarily close, in the $C^1$ sense, to every Schwarzschild--de Sitter solution \cite[Theorem~9.4]{Mi}.
+
+\paragraph{The tools} are the integral identity of \emph{Li and Xia} \cite{LX}, used with the conformal map of \emph{Hersch} \cite{He} as in \cite{CaB}, and the comparison (S1) of \cite{CaB}. The Killing field and the function in the proof of Theorem~\ref{lin} are those of \cite[Proposition~6]{CaB}, the case of one mass. Near the Schwarzschild--de Sitter solutions, without point masses, the conservation law is used in a similar way in \cite{CaS}.
+
+\paragraph{Added.} (i) Theorem~\ref{lin} for several masses, as an exact formula for $E$, with the comparison with $(\sum m_i^2)^{1/2}$. (ii) The contribution $8\pi mV_i|V_iG|^2$ of a small black hole to the identity of Li and Xia (Lemma~\ref{zone}), and Theorem~\ref{exact}. (iii) Theorem~\ref{vac}. Section~\ref{status} says where we searched.
+
+\paragraph{The idea.} The field $R=V\partial_z-z\partial_V$ rotates the half sphere in the plane of the $z$-axis and the lapse. A multiple $h(\theta)R$ of it, where $\theta$ is the angle of the rotation, strains space only along one direction $e$. If one tests the balance of forces with this field, the stresses enter only through $p(e,e)$, and for $h=\tan\theta$ with the weight that is needed to combine them with the energy density to $\rho+p(e,e)$. For exact states the rotation is not a symmetry. But $R=V^2\nabla(z/V)=V\nabla z-z\nabla V$, and $V\nabla u-u\nabla V$ makes sense for the function $u$ in the identity of Li and Xia. The symmetric part of its derivative is $V$ times the tensor $P$ that appears squared in this identity. Away from the black holes $P$ is small, near a small black hole it is not, and there it contributes exactly the energy that is needed.
+
+\section{The linear theory}\label{linear}
+\begin{proof}[Proof of Theorem \ref{lin}] \emph{A formula for the energy.} Let $n$ be a unit vector of $\mathbb R^3$, $z=n\cdot x$, and $z=r\sin\theta$, $V=r\cos\theta$ with $r=\sqrt{z^2+V^2}$, $|\theta|\le\frac\pi2$. The field $R=V\partial_z-z\partial_V$ is a Killing field of $S$ with $|R|=r$, it is dual to $r^2d\theta$, and $dV(R)=-z$. Let $e$ be the unit vector field in the direction of $\nabla\theta$. For $|c|\le1$ put
+\[ h=\tan\theta+\frac c{\cos\theta},\qquad h'=\frac{1+c\sin\theta}{\cos^2\theta}\ge0,\qquad X=hR .\]
+The symmetric part of $\nabla X$ is $h'\,e\otimes e$, because $R$ is a Killing field. Moreover $V+hz=V(1+h\tan\theta)=Vh'$. We claim that
+\begin{equation}\label{energy} E=\sum_im_i\bigl(V_i+h(x_i)z_i\bigr)+\int_SVh'\,\bigl(\rho+p(e,e)\bigr)+\int_{\Sigma_c}z^2\Bigl(1+c\,\frac z{|z|}\Bigr)\rho .\end{equation}
+To see this insert $\eta(V)X$ in \eqref{cons}, where $\eta=0$ for $V\le\delta$, $\eta=1$ for $V\ge2\delta$, and let $\delta\to0$. For $V\to0$ one has $VX\to-(z+c|z|)\,z\,\partial_V$. So $\int V\<p,\nabla\eta\otimes X\>=\int\eta'(V)\,p(\nabla V,VX)$ tends to $-\int_{\Sigma_c}z^2(1+cz/|z|)\,p(\partial_V,\partial_V)$. Since $\rho V^2dt^2+p$ is smooth across the horizon, $p(\partial_V,\partial_V)=-\rho$ on $\Sigma_c$, and near $\Sigma_c$ we have $\rho+p(\partial_V,\partial_V)=O(V^2)$ and $p(\partial_V,Y)=O(V)$ for vectors $Y$ tangent to the surfaces $V=$ const, up to higher order in $V$. Since $e=r^{-1}(V\partial_z-z\partial_V)$ and $Vh'=r^2(1+c\sin\theta)/V$, the function $Vh'(\rho+p(e,e))$ is bounded near $\Sigma_c$. Now \eqref{cons} and $hz=Vh'-V$ give
+\[\int Vh'\bigl(\rho+p(e,e)\bigr)-\int V\rho+\int_{\Sigma_c}z^2\Bigl(1+c\frac z{|z|}\Bigr)\rho=-\sum m_ih(x_i)z_i ,\]
+and this is \eqref{energy}. The two integrals in \eqref{energy} are not negative, and $V_i+h(x_i)z_i=\bigl(V_i^2+z_i^2+cz_i\sqrt{V_i^2+z_i^2}\bigr)/V_i$. This is (a).
+
+(b) On the line in the direction $n$ we have $V_i^2+z_i^2=1$. Take $c=1$ or $c=-1$. For the equality let $\theta_1<\dots<\theta_N$ be the angles of the masses on the line, $z_i=\sin\theta_i$. The mass $m_i$ is driven outwards with the force $f_i=m_i\tan\theta_i$. Let $\sum f_i\ge0$, and put strings along the line with tension equal to density: $\tau_0=\sum f_i$ between the horizon at $z=-1$ and the first mass, and $\tau_j=\sum_{i>j}f_i$ after the mass $j$. The $\tau_j$ are not negative because $f_i$ has the sign of $\theta_i$, and all forces are balanced. Summation by parts gives $\int V\rho=\sum_{j<N}\tau_j(z_{j+1}-z_j)=\sum_if_i(z_i+1)$ with $z_0=-1$, so
+\[ E=\sum m_i\cos\theta_i+\sum m_i\tan\theta_i(\sin\theta_i+1)=\sum\frac{m_i}{V_i}+\sum\frac{m_iz_i}{V_i}.\]
+Strings are limits of smooth matter, not smooth matter; for them \eqref{cons} and the value of $E$ are checked directly.
+
+(c) Take $c=0$ in \eqref{dir}, that is, $E\ge\sum m_i(V_i+(n\cdot x_i)^2/V_i)$, and average over $n$. With $|x_i|^2=1-V_i^2$ this gives $\sum m_i(1+2V_i^2)/(3V_i)$, and the least value of $(1+2V^2)/(3V)$ is $\frac{2\sqrt2}3$, at $V^2=\frac12$. For a shell of dust of mass $M$ at distance $\theta$ from the centre with a ball of constant density $\rho_0$ and $p=-\rho_0g_0$ inside, the balance is $4\pi\sin^2\theta\,\rho_0=M\tan\theta$, and $E=M\cos\theta+\frac{4\pi}3\rho_0\sin^3\theta=M\frac{1+2\cos^2\theta}{3\cos\theta}$. The shell is a limit of $N\to\infty$ equal masses that are spread evenly over the sphere: the tension of the ball can be led to them by short strings and membranes, whose total energy is $O(MN^{-1/2})$. This last step is a sketch; it concerns only the statement that the number is the best possible one, which is not used below.
+
+(d) Take $c=0$ and three orthogonal unit vectors, the first in the direction of $x_1$ (any one if $x_1=0$), with the weights $\frac12,\frac14,\frac14$. The coefficient of $m_1$ becomes $V_1+\frac{1-V_1^2}{2V_1}=\frac{1+V_1^2}{2V_1}\ge1$. The coefficients of the others are at least $V_i+\frac{1-V_i^2}{4V_i}=\frac{1+3V_i^2}{4V_i}\ge\frac{\sqrt3}2$. Let $m'=\sum_{i\ge2}m_i$. Since $\sum_{i\ge2}m_i^2\le m_1m'$, we have $(\sum m_i^2)^{1/2}\le(m_1^2+m_1m')^{1/2}\le m_1+\frac12m'$.\end{proof}
+
+\paragraph{The first law.} Let $(g_0,V_0)$ be a static vacuum solution with $\Lambda=3$. For the linearised scalar curvature $\DR(k)=-\Lap\tr k+\dv\dv k-\<\Ric,k\>$ and a region $\Omega$ with outer unit normal $\nu$ the static equations give
+\begin{equation}\label{bdry}\int_\Omega V_0\DR(k)=\int_{\partial\Omega}V_0\,(\dv k-d\tr k)(\nu)-k(\nabla V_0,\nu)+\tr k\,dV_0(\nu).\end{equation}
+On a horizon $V_0=0$ and $\nabla V_0=-\kappa\nu$, so the integrand is $-\kappa\tr_\Sigma k$, and the integral is $-2\kappa\,\delta A$, where $\delta A$ is the first variation of the area. Near a point $q$ let $k=m\,h+k_1$ in normal coordinates, where
+\begin{equation}\label{h} h_{ij}=\frac1{|x|}\Bigl(\delta_{ij}+\frac{x_ix_j}{|x|^2}\Bigr)\end{equation}
+is the first order term of the Schwarzschild metric of mass $m$ in the coordinate with $|x|$ equal to the area radius minus $\frac m2$ (to first order), and $k_1=o(|x|^{-1})$, $\partial k_1=o(|x|^{-2})$. The tensor $h$ has flat divergence $0$ and trace $4/|x|$. So a small sphere round $q$, with the normal towards $q$, contributes $-16\pi mV_0(q)$. For the static patch, if $\DR(k)=16\pi\rho$ away from the point masses and $k$ has this form with $m=m_i$ near each $x_i$, we get
+\begin{equation}\label{firstlaw}\delta A_c=-8\pi\Bigl(\int\rho V+\sum m_iV_i\Bigr)=-8\pi E .\end{equation}
+
+\begin{proof}[Proof of Proposition \ref{near}] By \eqref{bdry} with $\Omega=M_0$ and $k=dg_s/ds$ we have $\kappa_1dA_1+\kappa_cdA_c=-\frac12\int V_0\,dR$. With $f=1-2M/r-r^2=(r_c-r)(r-r_1)(r+r_1+r_c)/r$ the surface gravities are $\kappa_1=(r_c-r_1)(2r_1+r_c)/2r_1$ and $\kappa_c=(r_c-r_1)(2r_c+r_1)/2r_c$. Therefore
+\begin{equation}\label{dphi} d\bigl(A_1+A_c+\sqrt{A_1A_c}\bigr)=\frac{2r_1+r_c}{2r_1}\,dA_1+\frac{2r_c+r_1}{2r_c}\,dA_c=\frac{\kappa_1dA_1+\kappa_cdA_c}{r_c-r_1}.\qedhere\end{equation}\end{proof}
+
+\section{Exact states}\label{states}
+\paragraph{The identity.} Let $(M,g,V)$ be a static state, $E_V=\Hess V/V$ and $T_V=V\Ric-\Hess V+(\Lap V)g$. The null energy condition is equivalent to $T_V\ge0$. For a smooth function $u$ on $M$ with $\Lap u=\frac{\Lap V}Vu$ let $P=\Hess u-uE_V$ and $y=u/V$. The equation for $u$ says $\dv(V^2\nabla y)=0$, it says that $P$ is tracefree, and
+\begin{equation}\label{pw}\dv\bigl(V^2P(\nabla y)\bigr)=V|P|^2+V^2\,T_V(\nabla y,\nabla y).\end{equation}
+If $u=f$ on the horizons, integration gives the identity of Li and Xia \cite[Theorem~1.1]{LX} in the form of \cite[Lemma~2]{CaB},
+\begin{equation}\label{LX}\sum_i\kappa_iI_i(f)=\int_MV|P|^2+\int_MV^2\,T_V(\nabla y,\nabla y),\qquad I_i(f)=\int_{\Sigma_i}|df|^2-\Ric(\nu,\nu)f^2 .\end{equation}
+Such a $u$ exists if and only if $\sum\kappa_i\int_{\Sigma_i}f=0$, and it is unique up to multiples of $V$, which do not change $P$.
+
+In de Sitter space, for $y=x_a/V_0$ with a coordinate $x_a$, one has $P=0$ and
+\begin{equation}\label{grad} V_0^2\,\Bigl|\nabla\frac{x_a}{V_0}\Bigr|^2=1+\frac{x_a^2}{V_0^2},\end{equation}
+since $|\nabla x_a|^2=1-x_a^2$, $\<\nabla x_a,\nabla V_0\>=-x_aV_0$ and $|\nabla V_0|^2=1-V_0^2$.
+
+\begin{lemma}\label{zone} Let $g$ be the exterior Schwarzschild metric of mass $m$, $F=1-2m/r$, and $V=V_i\sqrt F$ with a constant $V_i>0$. The solutions of $\dv(V^2\nabla y)=0$ with finite $\int V^2|\nabla y|^2$ near the horizon and $\int_{r<R}V^2|\nabla y|^2=O(R^3)$ are $y=c+(r-\frac m2)\,a\cdot\hat x$, with the direction $\hat x\in S^2$, $c\in\mathbb R$, $a\in\mathbb R^3$. For these
+\[\int V|P|^2=8\pi m\,V_i\,|V_ia|^2 .\]\end{lemma}
+\begin{proof} For $y=\varphi(r)Y$ with a spherical harmonic $Y$ of degree $\ell$ the equation is $(r^2F^{3/2}\varphi')'=\ell(\ell+1)F^{1/2}\varphi$. One solution is smooth up to the horizon, the others have infinite energy there. For $\ell=0$ the smooth solution is constant. For $\ell\ge1$ it can be taken positive, then it increases, so it grows like $r^\ell$. This leaves $\ell\le1$. For $\ell=1$ it is $r-\frac m2$, since $(r^2F^{3/2})'=2F^{1/2}(r-\frac m2)$.
+
+Let $a\cdot\hat x=|a|\cos\vartheta$. By \eqref{pw} with $T_V=0$ the integral is the limit of the flux of $V^2P(\nabla y)$ through $r=R$, because $V=0$ at the horizon. With $P=V\Hess y+dV\otimes dy+dy\otimes dV$ the components in the orthonormal frame are, up to a factor $1+O(1/r)$,
+\[ P_{rr}=\frac{3mV_i|a|}{r^2}\cos\vartheta,\qquad P_{r\vartheta}=-\frac{3mV_i|a|}{2r^2}\sin\vartheta ,\]
+and $\nabla y\to|a|(\cos\vartheta,-\sin\vartheta)$. The flux tends to $V_i^3|a|^2\bigl(3m\cdot\frac{4\pi}3+\frac{3m}2\cdot\frac{8\pi}3\bigr)=8\pi mV_i^3|a|^2$.\end{proof}
+
+The next lemma says that the gradient of a solution at distance $Rm_i$ from a black hole is still the one that is seen from far away.
+\begin{lemma}\label{scales} Let {\rm(H1)--(H3)} hold. Let $r_0$ be small, let $y_k$ be solutions of $\dv(V_k^2\nabla y_k)=0$ in $M_k\cap B(x_i,2r_0)$, smooth up to the horizons $\Sigma_j^k$ in this ball, and suppose that $y_k$ converges in $C^1$ on compact subsets of $B(x_i,2r_0)\setminus\{x_i\}$ to a function $y$ that is smooth in $B(x_i,2r_0)$. Let $G=\nabla y(x_i)$, and let $x$ be normal coordinates of $g_0$ at $q_i^k$. Then
+\[\lim_{R\to\infty}\limsup_{k\to\infty}\ (Rm_i)^{-3}\int_{M_k\cap B(q_i,Rm_i)}V_k^2\,\bigl|\nabla(y_k-G\cdot x)\bigr|^2=0 .\]\end{lemma}
+\begin{proof} We leave out $k$. Let $B_r=B(q_i,r)$, $B_r'=B_r\cap M$, and let $B(x_i,2r_0)$ contain no $x_j\ne x_i$. For $p\in\mathbb R^3$ let $E(r,p)^2=r^{-3}\int_{B_r'}V^2|\nabla(y-p\cdot x)|^2$. We call a radius $r$ \emph{good} if $\bigl||q_i-q_j|-r\bigr|\ge\frac r{8N}$ for all $j\neq i$; every interval $[s,2s]$ contains one. Constants $C$ do not depend on $k$, $r$ and $r_0$.
+
+\emph{Comparison on one scale.} In the coordinates $x$ the equation is $\partial(\mathbf a\,\partial y)=0$ with the matrix $\mathbf a=V^2\sqrt g\,g^{-1}$. Let $\mathbf a_0=V_0(q_i)^2\cdot1$. Let $Q_j=B(q_j,C_1m_j)$ with $C_1$ so large that $D_j\subset Q_j$ and $V\ge\frac12V_j$ outside of the $Q_j$, and let $\zeta=\min(1,|\mathbf a-\mathbf a_0|)$ outside of the $Q_j$ and $\zeta=1$ in them. In $B_r$ we have $\zeta\le C(\delta_j(s)+r)$ at distance about $s$ from the nearest point $q_j$.
+
+Let $r\le r_0$ be good, $w=y-p\cdot x$, and let $H$ be the function in $B_r$ that is harmonic for the flat metric with $H=w$ on $\partial B_r$. Let $\phi=w-H$ in $B_r'$. A function on $B_r'$ can be changed inside the $Q_j$ to a function on $B_r$ (marked with a tilde) whose Dirichlet integral over $Q_j$ is at most $C$ times that over $2Q_j\setminus Q_j$. The Dirichlet principle for $H$ and the function $\tilde w$ gives $\int_{B_r}|\nabla H|^2\le Cr^3E(r,p)^2$. The equation for $y$ holds in the weak sense for test functions that vanish on $\partial B_r$, \emph{without any condition at the horizons}, since $V=0$ there. So $\int_{B_r'}\mathbf a\nabla y\nabla\phi=0$, and $\int_{B_r}\mathbf a_0(p+\nabla H)\nabla\tilde\phi=0$. Subtract:
+\begin{align*}\int_{B_r'}\mathbf a\nabla\phi\nabla\phi&=\int_{B_r\setminus\bigcup Q_j}(\mathbf a_0-\mathbf a)(p+\nabla H)\nabla\phi+\sum_j\Bigl(\int_{Q_j}\mathbf a_0(p+\nabla H)\nabla\tilde\phi-\int_{Q_j\setminus D_j}\mathbf a(p+\nabla H)\nabla\phi\Bigr),\\
+\text{so}\quad\int_{B_r'}V^2|\nabla\phi|^2&\le C\int_{B_r}\zeta^2|p+\nabla H|^2 .\end{align*}
+The harmonic function $H$ satisfies $|\nabla H|^2\le Cr^{-3}\int_{B_r}|\nabla H|^2$ at distance at least $\frac r{16N}$ from $\partial B_r$, and in the remaining shell all points have distance at least $\frac r{16N}$ from all $q_j$. Hence
+\begin{gather}\label{step} r^{-3}\int_{B_r'}V^2|\nabla\phi|^2\le C\beta(r)^2\bigl(|p|+E(r,p)\bigr)^2,\\
+\beta(r)=r+\sum_{j:\,|q_i-q_j|\le2r}\ \Bigl[\sum_s\delta_j(s)\Bigl(\frac sr\Bigr)^{3/2}+\Bigl(\frac{C_1m_j}r\Bigr)^{3/2}\Bigr],\notag\end{gather}
+where $s$ runs through $2^lC_1m_j$, $l\ge0$, $s\le2r$.
+
+\emph{Iteration.} Let $p'=p+\nabla H(q_i)$. For $|x|\le\frac r2$ we have $|\nabla H(x)-\nabla H(q_i)|\le C\frac{|x|}r E(r,p)$. So for $\frac\lambda2r\le r'\le\lambda r$, $\lambda<\frac12$,
+\[ E(r',p')\le C\lambda\,E(r,p)+C_\lambda\,\beta(r)\bigl(|p|+E(r,p)\bigr),\qquad|p'-p|\le C\,E(r,p).\]
+Fix $\lambda$ with $C\lambda\le\frac14$, and good radii $r_0>r_1>\dots$ with $r_{l+1}/r_l\in[\frac\lambda2,\lambda]$, down to $Rm_i$ (we may take $r_0$ good). Let $\beta_*=\sum_l\beta(r_l)$. If $\beta_*$ is small, then by induction the pairs $(p_l,E_l)$ with $p_0$ given and $E_l=E(r_l,p_l)$ satisfy
+\begin{equation}\label{iter}|p_l-p_0|+E_l\ \le\ C\bigl(E_0+\beta_*(|p_0|+E_0)\bigr)\quad\text{for all }l .\end{equation}
+
+\emph{$\beta_*$ is small.} The sum of the radii is at most $Cr_0$. For $j=i$, and for $j\ne i$ with the restriction $r_l\ge\frac12|q_i-q_j|$, we split the sum over $s$ at $\sqrt R\,m_j$. The part with $s\ge\sqrt Rm_j$ gives at most $C\sum_{s\ge\sqrt Rm_j}\delta_j(s)$, which is small by (H2). In the part with $s<\sqrt Rm_j$ and in the last term $\delta_j\le C$ by (H2) and (H3), and the sum is at most $CR^{-3/4}$ for $j=i$ and at most $C(\sqrt Rm_j/|q_i-q_j|)^{3/2}\to0$ for $j\ne i$. So $\beta_*\to0$ if first $k\to\infty$, then $R\to\infty$, then $r_0\to0$.
+
+\emph{Start.} Take $p_0=G$ and $r=r_0$. The boundary values of $H$ converge to those of $y-G\cdot x$ in $C^1$, so $\limsup_kr_0^{-3}\int_{B_{r_0}}|\nabla H|^2\le Cr_0^2$. By \eqref{step} $E_0^2\le C\beta(r_0)^2(|G|+E_0)^2+C\,r_0^{-3}\int|\nabla H|^2$. So $E_0\to0$ if $k\to\infty$ and then $r_0\to0$. By \eqref{iter} the upper limit in the lemma is at most a quantity that tends to $0$ with $r_0$, first at good radii and then at $Rm_i$. Since $r_0$ can be made as small as we like, it is $0$.\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{exact}] \emph{1. The functions.} The metrics of $\Sigma_c$ converge to the round metric in $C^{2,\alpha}$, so $\Sigma_c$ is a sphere. By Hersch \cite{He} there is a conformal diffeomorphism $\Phi_k:\Sigma_c\to S^2$ with $\int\Phi_k=0$. A balanced conformal map of the round sphere is an isometry, so after a rotation $\Phi_k\to\mathrm{id}$ in $C^{2,\alpha}$. For $a=1,2,3$ let $u_k$ be the solution in \eqref{LX} with $u_k=\Phi_{k,a}$ on $\Sigma_c$ and $u_k=0$ on the other horizons, and $y_k=u_k/V_k$. We show that, with constants $c_k$,
+\begin{equation}\label{conv} y_k-c_k\to\frac{x_a}{V_0}\quad\text{in }C^2\text{ on compact sets of the interior of }S\setminus\{x_1,\dots,x_N\}.\end{equation}
+Let $F_k$ be functions on $S$ with $F_k=\Phi_{k,a}$ on $\Sigma_c$, $F_k=0$ near the points $x_i$, converging in $C^{2,\alpha}$. Then $u_k=F_k+V_kz_k$, where $V_kz_k$ vanishes on all horizons, and $\dv(V_k^2\nabla z_k)=V_kf_k$ with $f_k=q_kF_k-\Lap F_k$, $q_k=\Lap V_k/V_k=-V_k^{-2}\Ric_{\gb_k}(\partial_\tau,\partial_\tau)$. By (H1) $q_k$ converges on the support of $F_k$, up to $\Sigma_c$; this is where the convergence of $\gb_k$ is used and not only that of $g_k$ and $V_k$. So $f_k$ is bounded, and it vanishes outside of a fixed compact set $K\subset S\setminus\{x_1,\dots,x_N\}$. We may take $K$ to be $S$ without small balls, so that $K$ is connected. On $K$ the weights $V_k^2$ lie between two multiples of $V_0^2$, and the Poincar\'e inequality with the weight $V_0^2$ holds. After adding a constant to $z_k$ its mean value over $K$ with this weight is $0$, and
+\[\int_{M_k}V_k^2|\nabla z_k|^2=-\int_KV_kf_kz_k\le C\Bigl(\int_KV_k^2z_k^2\Bigr)^{1/2}\le C'\Bigl(\int_{M_k}V_k^2|\nabla z_k|^2\Bigr)^{1/2}.\]
+So the energies are bounded. A subsequence converges, in $C^2$ on compact sets of the interior without the points, to some $z$ with $\int V_0^2|\nabla z|^2<\infty$. Points have capacity zero, and near $\Sigma_c$ the equations for $z_k$ hold for all test functions, also for those that do not vanish on $\Sigma_c$, since $V_k=0$ there. The fields $V_k\nabla z_k$ converge weakly in $L^2(K)$. So $z$ solves its equation in the weak sense in all of $S$, with such test functions. Then $\zeta=(F-x_a)/V_0+z$ solves $\dv(V_0^2\nabla\zeta)=0$. It has finite energy, since $F-x_a$ vanishes on $\Sigma_c$, and the test function $\zeta$ shows that it is constant. This is \eqref{conv}, for the whole sequence because the limit is unique.
+
+\emph{2. Near a black hole.} By \eqref{conv}, Lemma~\ref{scales} applies to $y_k-c_k$ at each $i$, with $G=G_i=\nabla(x_a/V_0)(x_i)$. Let $Y_k(\xi)=m_i^{-1}(y_k(m_i\xi)-c_k')$ in the coordinates $\xi$ of (H3), with suitable constants $c_k'$. The integrals $\int_{|\xi|<R}(V_k/V_i)^2|\nabla Y_k|^2$ are bounded for each $R$. A subsequence converges in $C^2$ on compact sets outside the horizon to a solution $Y$ on the Schwarzschild exterior of mass $1$ with $R^{-3}\int_{|\xi|<R}|\nabla(Y-G_i\cdot\xi)|^2\to0$ for $R\to\infty$. By Lemma~\ref{zone} $Y=c+(r-\frac12)\,a\cdot\hat x$, and $|a|=|G_i|$ by comparison of the energies in large balls. The integral $\int V|P|^2$ scales like $m_iV_i^3$. With Fatou's lemma, Lemma~\ref{zone} and \eqref{grad}, for every large $\varrho$
+\[\liminf_{k\to\infty}\frac1{m_i}\int_{M_k\cap B(q_i,\varrho m_i)}V_k|P_k|^2\ \ge\ 8\pi V_i|V_iG_i|^2-o(1)=8\pi\Bigl(V_i+\frac{(x_i)_a^2}{V_i}\Bigr)-o(1)\qquad(\varrho\to\infty).\]
+
+\emph{3. The large horizon.} The balls in step 2 are disjoint, and $T_V\ge0$. So \eqref{LX} with $\kappa_c=1$ gives
+\begin{equation}\label{Ic} I_c(\Phi_{k,a})\ \ge\ 8\pi\sum_im_i\Bigl(V_i+\frac{(x_i)_a^2}{V_i}\Bigr)-o\Bigl(\sum m_i\Bigr).\end{equation}
+Since $\Sigma_c$ is totally geodesic, $\Ric(\nu,\nu)=\frac R2-K$, where $K$ is the Gauss curvature, and $R=6+16\pi\rho\ge6$ on $\Sigma_c$. By conformal invariance $\int|d\Phi_a|^2=\frac{8\pi}3$. The sum over $a$ is therefore
+\[\sum_aI_c(\Phi_a)=8\pi+4\pi-\frac12\int_{\Sigma_c}R\ \le\ 12\pi-3A_c .\]
+With $\sum_a(x_i)_a^2=1-V_i^2$ this and \eqref{Ic} give \eqref{mean}. For \eqref{direction} we may take $e$ as the direction of the coordinate $a$. In the round metric, with integrals over the unit sphere, $K\,dA=(1-\Lap\omega)$ and $\Lap x_a^2=2-6x_a^2$. So
+\begin{align*} I_c(\Phi_a)&\le\frac{8\pi}3+\int_{S^2}(1-\Lap\omega)x_a^2-3\int_{S^2}x_a^2e^{2\omega}=4\pi+\int_{S^2}(6x_a^2-2)\,\omega-3x_a^2e^{2\omega}\\
+&=4\pi-A_c-\int_{S^2}(3x_a^2-1)\bigl(e^{2\omega}-1-2\omega\bigr)\ \le\ 4\pi-A_c+C\int_{S^2}\omega^2 .\qedhere\end{align*}\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor}] We have $A_b=16\pi|m|^2(1+o(1))$ with $|m|^2=\sum m_i^2$ and $A_c\le4\pi$ for large $k$. So \eqref{T} follows if $A_c\le4\pi-8\pi c_0\sum m_i+o(\sum m_i)$ with a constant $c_0$ such that $c_0\sum m_i\ge(1+\eps)|m|$ for some $\eps>0$ and all large $k$. (i) The mean of \eqref{direction} over three directions as in the proof of Theorem~\ref{lin}(d) gives the loss $8\pi(m_1+\frac{\sqrt3}2\sum_{i\ge2}m_i)$, and $m_1+\frac{\sqrt3}2\sum_{i\ge2}m_i\ge|m|+\frac{\sqrt3-1}2\sum_{i\ge2}m_i$. (ii) By \eqref{mean} the loss is $8\pi\sum m_i$. (iii) By \eqref{mean} it is at least $8\pi\cdot\frac{2\sqrt2}3(m_1+m_2)$, and $8(1+t)^2>9(1+t^2)$ for $8-\sqrt{63}<t\le1$.\end{proof}
+
+\section{The vacuum states}\label{vacuum}
+\paragraph{From the statement alone.} Let $(M,g,V)$ be static vacuum, $\Lambda=3$, with a horizon $\Sigma_c$ of area $4\pi R^2>4\pi/3$, let $4\pi r^2$ be the total area of the others, and $4\pi m_K=\sum_{i\ne c}\kappa_iA_i$. Since $\Lap V=-3V$, $3\int V=\kappa_cA_c+4\pi m_K$, and the comparison \cite[Theorem~2, (S1)]{CaB} reads
+\begin{equation}\label{S1} R^3-r^3\ \ge\ \kappa_0\Bigl(R^2+\frac{m_K}{\kappa_c}\Bigr),\quad\kappa_0=\frac{3R^2-1}{2R},\qquad\text{that is,}\quad\frac{R(1-R^2)}2\ \ge\ r^3+\kappa_0\,\frac{m_K}{\kappa_c}.\end{equation}
+\begin{proof}[Proof of Theorem \ref{vac}(c)] In \cite[Theorem~6.2 and its proof]{LRa}, with $\Lambda=3$ and $\eps^3=m_++m_-$, the solution is $G+w$ with a reference metric $G$ and a small tensor $w$. Near each horizon both are smooth on the four-dimensional space in which the circles collapse there, with the period that fits to this horizon in $G$. Therefore the surface gravities are those of $G$: $\kappa_c=1$, since $G$ is exactly the de Sitter metric near $\Sigma_c$, and $\kappa_\pm=\frac1{4m_\pm}(1+O(\eps^2))$ by \cite[(3.10) and Lemma~3.3]{LRa}. The areas of the black holes are $16\pi m_\pm^2(1+O(\eps^2))$, and $A_c\to4\pi$ because $w\to0$ near $\Sigma_c$. All bounds are uniform for mass fractions in $[\theta_0,1-\theta_0]$. So $m_K=(m_++m_-)(1+O(\eps^2))$. Let $R=1-\eta$. Then $\eta\to0$, $\kappa_0\to1$, and \eqref{S1} gives $\eta(1+O(\eta))\ge(m_++m_-)(1+o(1))$. This is (c). For \eqref{T} we need $r^2+R^2+rR\le1$. The left side is $1-2\eta+r+O(\eta^2+r^2)$ with $r=2(m_+^2+m_-^2)^{1/2}(1+O(\eps^2))$. If $\eta\ge r$, the inequality is clear for small $r$; otherwise $O(\eta^2+r^2)=o(m_++m_-)$, and $m_++m_-\ge(1+c(\theta_0))(m_+^2+m_-^2)^{1/2}$ with $c(\theta_0)>0$.\end{proof}
+The same argument gives \eqref{T} for McCormick's states near de Sitter space from his Theorem~5.1, for fixed $\mu_1,\dots,\mu_N$ and small $m$. The equalities in (a) and (b) need more, because in his theorem the convergence near the old horizons has no rate, and the rate in his proof is $m^{11/15}$, slower than $m$.
+
+\begin{proof}[Proof of Theorem \ref{vac}(a), (b)] We use the following from \cite{Mc}. The metric $\gb_m=V_m^2d\tau^2+g_m$ is defined on the background $M_0$ without $N$ balls, and it has the surface gravities of the background on the old horizons. There are points $q_a$ at distances $O(D)$ from $p_*$ and of order $D$ from each other, where $D$ is a constant times $m^{1/3}$, such that at distance at least $3m^{2/5}$ from all $q_a$
+\[\gb_m=\gb_0+\sum_am_a\Theta_a+u,\qquad m_a=\mu_am\,V_0(q_a)/V_0(p_*) .\]
+Let $w$ be the distance to the nearest $q_a$, or a constant $\delta$ if this is smaller. The tensors $\Theta_a$ are fixed up to the position of $q_a$. In normal coordinates at $q_a$ the spatial part of $\Theta_a$ is $h+\Theta_{a,1}$ with $h$ from \eqref{h} and $|\nabla^j\Theta_{a,1}|\le C|x|^{\nu-j}$ \cite[Lemma~5.5]{Mc}, and $|\nabla^ju|\le C\eps_mw^{\nu-j}$ for $j\le2$ with $\eps_m=m^{11/15+2|\nu|/5}$ \cite[Propositions~5.8 and~5.13]{Mc}. Here $-\frac1{20}<\nu<0$ is a fixed number.
+
+Let $k=g_m-g_0$ be the difference of the spatial metrics on $\Omega=\{w\ge3m^{2/5}\}$. Both have scalar curvature $6$. So $\DR(k)=-Q$, where $|Q|\le C(|k||\nabla^2k|+|\nabla k|^2+|k|^2)$. We insert this in \eqref{bdry}, with $\varrho=3m^{2/5}$, and estimate:
+\begin{itemize}\itemsep0pt
+\item $\int V_0|Q|\le C\int_\Omega\bigl(mw^{-2}+\eps_mw^{\nu-1}\bigr)^2\le C(m^2/\varrho+\eps_m^2)=O(m^{8/5}+m^{22/15})$.
+\item The old horizons give $-2\sum_j\kappa_j\,(A_j(g_m)-A_j(g_0))+O((m+\eps_m)^2)$, and $\eps_m^2=o(m)$.
+\item On the sphere of radius $\varrho$ round $q_a$ the term $m_ah$ gives $-16\pi m_aV_0(q_a)+o(m)$ as before \eqref{firstlaw}. The term $m_a\Theta_{a,1}$ gives $O(m\varrho^{1+\nu})$, the other black holes $O(mD^{-2}\varrho^2)=O(m^{17/15})$, the terms with $\nabla V_0$ at most $O(m\varrho)$, and $u$ gives $O(\eps_m\varrho^{1+\nu})=O(m^{17/15})$.
+\end{itemize}
+Since $V_0(q_a)=V_0(p_*)(1+O(D^2))$, we have $\sum_am_aV_0(q_a)=m\,V_0(p_*)\sum\mu_a+o(m)$, and
+\begin{equation}\label{law}\sum_j\kappa_j\bigl(A_j(g_m)-A_j(g_0)\bigr)=-8\pi m\,V_0(p_*)\sum\mu_a+o(m),\end{equation}
+where $j$ runs through the old horizons. In (a) there is only $\Sigma_c$, with $\kappa_c=1$ and $V_0(p_*)=1$. This is the formula for $A_c$, and $A_b=16\pi m^2|\mu|^2(1+o(1))$ gives the second one. In (b) the changes $dA_1$ and $dA_c$ are $O(\eps_m)$, so their squares are $o(m)$. Then \eqref{dphi} and \eqref{law} give the change of $A_1+A_c+\sqrt{A_1A_c}$, whose value for the background is $4\pi$, and the new black holes change $A_b$ and $\sqrt{A_bA_c}$ only by $O(m^2)$.\end{proof}
+\begin{remark} (1) In (b) only the combination \eqref{law} is determined by this argument, not $A_1$ and $A_c$ themselves. (2) McCormick's states near de Sitter space satisfy (H1), (H2) and (H3) with all $V_i=1$. Indeed at distance $s$ from the nearest black hole the difference to $\gb_0$ is at most a constant times $m/s+Ds+s^2+m/D+\eps_ms^\nu$ for $s\le3m^{2/5}$ and $m/s+\eps_ms^\nu$ beyond, by \cite[(21), (23), Lemma~5.6, Proposition~5.13]{Mc}. The sum over $s=2^lRm$ is $O(1/R)+o(1)$. So \eqref{T} for them follows also from Corollary~\ref{cor}(ii). The corollary does not need vacuum or an axis. (3) The next term can be guessed from Newtonian gravity: two black holes at rest have the distance $(m_1+m_2)^{1/3}$, and for given areas $E=M-\frac32m_1m_2M^{-1/3}$ with $M=m_1+m_2$. So one expects the additional term $3m_1m_2M^{-1/3}$ on the right side of the second formula in Theorem~\ref{vac}(a). For small $M$ it is small against $2(M-(m_1^2+m_2^2)^{1/2})\ge2m_1m_2/M$, uniformly in the mass ratio. This is not proved.\end{remark}
+
+\section{What is not shown}\label{open}
+\begin{itemize}\itemsep1pt
+\item \eqref{T} for two or more \emph{large} black holes of unequal area. On an axis it is known for two black holes of equal area, and for unequal areas up to the factor $1.1028$ \cite{CaA}.
+\item How small the black holes have to be in Theorem~\ref{vac}, and a bound that is uniform in the mass ratio. If $m_2$ tends to zero faster than $m_1$, for example like $m_1^2$, nothing is said.
+\item Theorem~\ref{lin} for exact states outside the hypotheses (H1) to (H3), for example with strings or shells, or with black holes that approach $\Sigma_c$. We give no examples with matter for Theorem~\ref{exact}.
+\item The states of LeFloch and Rozoy with two small black holes in a Schwarzschild--de Sitter region \cite{LR}. We did not check whether the argument for Theorem~\ref{vac}(b) applies to them.
+\item Which states give equality, rotating black holes, degenerate horizons, and other dimensions.
+\end{itemize}
+
+\section{Programs, search for earlier work, status}\label{status}
+No proof depends on a program. The repository \url{https://github.com/arhancanli/quantavane-several-small-black-holes} contains two programs with controls that must fail. \texttt{linear\_bound.py} tests \eqref{energy} for $c=0$ in exact arithmetic for smooth spherically symmetric matter, the examples with strings and with a shell, the bounds of Theorem~\ref{lin}(d) for random configurations, and the C-metric: the Einstein equations in exact arithmetic at random rational points, and the areas in floating point. \texttt{horizons.py} computes the integral of Lemma~\ref{zone} exactly, compares the two sides of \eqref{LX} for Schwarzschild--de Sitter solutions in floating point, and computes the first order change of both horizons for a shell of dust at the radius where the lapse is maximal.
+
+\emph{Search.} On 25 December 2026 we made about thirty-five requests with general words at INSPIRE, DataCite, arXiv and in the web, among them for the papers that cite \cite{Mc}, \cite{LRa} and \cite{LR}. We found no inequality for the area of the cosmological horizon with several black holes or point masses beyond those named in Section~\ref{intro}. The search was not complete: MathOverflow, HAL, OSF, zbMATH, hexagonmath.org, the papers that cite \cite{LX}, and the branches and pull requests of GitHub repositories were not searched.
+
+\section*{Statement on the use of artificial intelligence, and status}
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. The paper has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\itemsep0pt\small
+\bibitem{BJSV} B.~Banihashemi, T.~Jacobson, A.~Svesko, M.~Visser, The minus sign in the first law of de Sitter horizons, JHEP 01 (2023) 054, arXiv:2208.11706.
+\bibitem{Br} H.~L.~Bray, Proof of the Riemannian Penrose inequality using the positive mass theorem, J.\ Differential Geom.\ 59 (2001) 177--267, arXiv:math/9911173.
+\bibitem{BMN} S.~Brendle, F.~C.~Marques, A.~Neves, Deformations of the hemisphere that increase scalar curvature, Invent.\ Math.\ 185 (2011) 175--197, arXiv:1004.3088.
+\bibitem{CaA} A.~Canli, The total area of two static black holes on an axis in a universe with a positive cosmological constant, preprint, version 1.1, 25 December 2026, \url{https://github.com/arhancanli/quantavane-two-black-holes-axis}.
+\bibitem{CaB} A.~Canli, Area bounds for horizons in static and rotating spacetimes with a positive cosmological constant, preprint, version 3.1.2, 24 December 2026, \url{https://github.com/arhancanli/quantavane-horizon-area-bound}.
+\bibitem{CaC} A.~Canli, The area inequality for two horizons with a positive cosmological constant fails also without further minimal surfaces, preprint, 24 December 2026, \url{https://github.com/arhancanli/quantavane-horizon-area-counterexample}.
+\bibitem{CaM} A.~Canli, The areas of the black hole and cosmological horizons of static spacetimes with matter, preprint, version 1.1, 24 December 2026, \url{https://github.com/arhancanli/quantavane-horizon-area-law-matter}.
+\bibitem{CaS} A.~Canli, An area inequality for two static horizons with matter, near the Schwarzschild--de Sitter and Nariai solutions, preprint, version 1.2, 24 December 2026, \url{https://github.com/arhancanli/quantavane-static-horizon-area-law}.
+\bibitem{DGSW} O.~J.~C.~Dias, G.~W.~Gibbons, J.~E.~Santos, B.~Way, Static black binaries in de Sitter space, Phys.\ Rev.\ Lett.\ 131 (2023) 131401, arXiv:2303.07361.
+\bibitem{Fi} M.~Fischetti, A sharp cubic horizon-flux inequality and curvature-moment bounds for compact static vacuum Einstein triples with $\Lambda>0$, Zenodo, 7 December 2026, doi:10.5281/zenodo.24922006.
+\bibitem{Gi} G.~W.~Gibbons, Some comments on gravitational entropy and the inverse mean curvature flow, Class.\ Quantum Grav.\ 16 (1999) 1677--1687, arXiv:hep-th/9809167.
+\bibitem{GH} G.~W.~Gibbons, S.~W.~Hawking, Cosmological event horizons, thermodynamics, and particle creation, Phys.\ Rev.\ D 15 (1977) 2738--2751.
+\bibitem{He} J.~Hersch, Quatre propri\'et\'es isop\'erim\'etriques de membranes sph\'eriques homog\`enes, C.\ R.\ Acad.\ Sci.\ Paris 270 (1970) A1645--A1648.
+\bibitem{LRa} P.~G.~LeFloch, L.~Rozoy, Existence of static axisymmetric solutions to the Einstein equations, arXiv:2610.34555.
+\bibitem{LR} P.~G.~LeFloch, L.~Rozoy, Schwarzschild--de Sitter space is not rigid, arXiv:2611.31019.
+\bibitem{LX} J.~Li, C.~Xia, An integral formula and its applications on sub-static manifolds, J.\ Differential Geom.\ 113 (2019) 493--518, arXiv:1603.02201.
+\bibitem{Mc} S.~McCormick, Static systems with many black holes and positive cosmological constant, arXiv:2612.13691.
+\bibitem{MKNI} K.~Maeda, T.~Koike, M.~Narita, A.~Ishibashi, Upper bound for entropy in asymptotically de Sitter space-time, Phys.\ Rev.\ D 57 (1998) 3503--3508, arXiv:gr-qc/9712029.
+\bibitem{Mi} R.~A.~Mittermeier, Matter between the horizons: an exact area identity for black holes in de Sitter space, Zenodo, version 2, 24 December 2026, \url{https://doi.org/10.5281/zenodo.25608167}.
+\bibitem{Ti} B.~Tian, Uniqueness of axisymmetric static triples on $\mathbb S^2\times I$, arXiv:2612.29932.
+\bibitem{UTS} M.~Urano, A.~Tomimatsu, H.~Saida, Mechanical first law of black hole spacetimes with cosmological constant and its application to Schwarzschild--de Sitter spacetime, Class.\ Quantum Grav.\ 26 (2009) 105010, arXiv:0903.4230.
+\end{thebibliography}
+\end{document}
