@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        program: [linear_bound.py, horizons.py]
+        program: [linear_bound.py, horizons.py, axis_sphere.py]
     defaults:
       run:
         shell: bash -eo pipefail {0}
